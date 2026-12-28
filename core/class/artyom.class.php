@@ -115,7 +115,7 @@ class artyomCmd extends cmd {
   }
 
   public function execute($_options = null) {
-    $text = trim($_options['title'] . ' ' . $_options['message']);
+    $text = trim((isset($_options['title']) ? $_options['title'] : '') . ' ' . $_options['message']);
     event::add('artyom::stackData', $text);
     /*$('body').on('artyom::stackData', function (_event,param) {
     //var _cmd = JSON.parse(param);
